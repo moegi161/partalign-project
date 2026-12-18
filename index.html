@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PartAlign is a training-free, reference-guided method for motion-consistent facial part transfer in videos.">
+  <meta name="theme-color" content="#ffffff">
+  <title>PartAlign | Motion-Consistent Facial Part Transfer in Videos</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1b2430;
+      --muted: #546172;
+      --accent: #175c56;
+      --line: #dce4e6;
+      --surface: #f5f8f8;
+      --panel: #f7f9fa;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+    h1, h2, p, figure { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #29847c; outline-offset: 4px; }
+    .wrap { max-width: 1060px; margin-inline: auto; padding-inline: 24px; }
+    .intro { text-align: center; padding-block: clamp(34px, 7vw, 78px) 40px; }
+    .intro.wrap { max-width: 1320px; }
+    h1 { font-size: clamp(1.45rem, 3.55vw, 3.05rem); line-height: 1.14; letter-spacing: -.045em; text-wrap: balance; }
+    @media (min-width: 680px) {
+      h1 span { display: block; }
+    }
+    .venue { margin-top: 12px; color: var(--accent); font-weight: 700; }
+    .authors { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; column-gap: 18px; row-gap: 2px; }
+    .authors span { white-space: nowrap; }
+    sup { margin-left: 2px; color: var(--accent); }
+    .affiliations { margin-top: 6px; color: var(--muted); font-size: .93rem; }
+    .affiliations span { display: inline-block; margin-inline: 6px; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+    .action { padding: 7px 15px; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); text-decoration: none; font-weight: 650; font-size: .88rem; }
+    .action.unavailable, .action.unavailable:hover { color: var(--muted); background: transparent; }
+    .action:hover { background: var(--surface); }
+    .action.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .action.primary:hover { background: #114842; }
+    .status { padding: 7px 10px; color: var(--muted); font-size: .88rem; }
+    .demo-section { background: var(--surface); border-block: 1px solid var(--line); padding-block: 30px 34px; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; letter-spacing: -.03em; }
+    .demo-heading { text-align: center; }
+    .demo-heading p { color: var(--muted); max-width: 660px; margin: 8px auto 0; }
+    .parts { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 21px 0 18px; }
+    .parts button { cursor: pointer; border: 1px solid var(--line); background: white; color: var(--ink); padding: 5px 14px; border-radius: 18px; font: inherit; font-size: .9rem; font-weight: 650; }
+    .parts button:hover { border-color: var(--accent); }
+    .parts button[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+    .comparison { max-width: 880px; margin-inline: auto; display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 3.35fr); gap: 16px; align-items: start; }
+    .reference, .pair { min-width: 0; }
+    .reference { display: flex; flex-direction: column; }
+    .reference figcaption, .pair figcaption { text-align: center; font-size: .88rem; margin-bottom: 7px; font-weight: 680; }
+    .reference img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; background: #e8eeee; border: 1px solid var(--line); border-radius: 8px; }
+    .pair figcaption { display: grid; grid-template-columns: 1fr 1fr; }
+    .pair figcaption span:last-child { color: var(--accent); }
+    video { display: block; width: 100%; background: #111; border-radius: 8px; }
+    #comparison-video { aspect-ratio: 2; }
+    .body-section { max-width: 900px; margin-inline: auto; padding-block: 38px; }
+    .body-section + .body-section { border-top: 1px solid var(--line); }
+    .body-section h2 { margin-bottom: 12px; }
+    .body-section p { max-width: 76ch; }
+    .method figure { margin-top: 20px; }
+    .method img { display: block; width: 100%; height: auto; }
+    .method figcaption { margin-top: 12px; color: var(--muted); font-size: .9rem; }
+    .supplementary video { margin-top: 16px; aspect-ratio: 16 / 9; }
+    pre { margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); overflow-x: auto; font-size: .85rem; }
+    .footer { border-top: 1px solid var(--line); padding-block: 21px; color: var(--muted); text-align: center; font-size: .85rem; }
+    @media (max-width: 600px) {
+      .wrap { padding-inline: 16px; }
+      .intro { padding-bottom: 30px; }
+      .comparison { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .reference { flex-direction: row; justify-content: center; align-items: center; gap: 10px; }
+      .reference figcaption { margin: 0; }
+      .reference img { width: 100px; height: 45px; aspect-ratio: auto; }
+      .body-section { padding-block: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="intro wrap">
+    <h1>PartAlign: Motion-Consistent Facial Part Transfer
+      <span>in Videos via Alignment-Aware Diffusion</span>
+    </h1>
+    <p class="venue">WACV 2027</p>
+    <p class="authors">
+      <span>Weng Ian Chan<sup>1</sup></span>
+      <span>Yuantian Huang<sup>2</sup></span>
+      <span>Xingchao Yang<sup>2</sup></span>
+      <span>Fumio Okura<sup>1</sup></span>
+      <span>Takafumi Taketomi<sup>2</sup></span>
+    </p>
+    <p class="affiliations"><span><sup>1</sup> The University of Osaka</span><span><sup>2</sup> CyberAgent Inc.</span></p>
+    <nav class="actions" aria-label="Project resources">
+      <!-- Add the official CVF paper URL here once published. -->
+      <span class="action unavailable" aria-disabled="true">PDF (coming soon)</span>
+      <a class="action" href="assets/00924_PartAlign_supp.pdf">Supplementary</a>
+      <a class="action primary" href="https://youtu.be/NAI95SqJ-qo">Demo video</a>
+      <span class="status">Code coming soon</span>
+    </nav>
+  </header>
+  <main>
+    <section class="demo-section" aria-labelledby="demo-heading">
+      <div class="wrap">
+        <div class="demo-heading">
+          <h2 id="demo-heading">Facial part transfer in motion</h2>
+          <p>PartAlign transfers a facial part from a reference image while following the target video’s pose and expression.</p>
+        </div>
+        <div class="parts" role="group" aria-label="Choose a facial part">
+          <button type="button" data-part="mouth" aria-pressed="true" aria-controls="comparison">Mouth</button>
+          <button type="button" data-part="eyes" aria-pressed="false" aria-controls="comparison">Eyes</button>
+          <button type="button" data-part="eyebrows" aria-pressed="false" aria-controls="comparison">Eyebrows</button>
+          <button type="button" data-part="nose" aria-pressed="false" aria-controls="comparison">Nose</button>
+        </div>
+        <div class="comparison" id="comparison">
+          <figure class="reference">
+            <figcaption>Reference</figcaption>
+            <img id="reference-image" src="assets/mouth-reference.jpg" alt="Reference mouth">
+          </figure>
+          <figure class="pair">
+            <figcaption><span>Target</span><span>PartAlign</span></figcaption>
+            <video id="comparison-video" src="assets/mouth.mp4" poster="assets/mouth-poster.jpg" aria-label="Mouth transfer: target and PartAlign result side by side" controls muted loop playsinline preload="metadata">
+              Your browser does not support embedded video.
+            </video>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <section class="body-section" aria-labelledby="abstract-heading">
+        <h2 id="abstract-heading">Abstract</h2>
+        <p>Facial part transfer in videos aims to replace specific components, such as the eyes, eyebrows, nose, or mouth, while preserving the target identity, motion, expression, and non-edited regions. Unlike full-face swapping or image-based part transfer, this task requires the transferred appearance to follow non-rigid facial dynamics, integrate naturally with the surrounding face, and remain temporally coherent. We propose PartAlign, a training-free, reference-guided framework for video facial part transfer built on Diffusion Autoencoders (DiffAE). PartAlign performs semantic feature blending in the DiffAE encoder and uses landmark-guided thin-plate spline (TPS) alignment to adapt reference features to the target motion. To recover fine-grained reference details not captured by semantic features alone, we construct a reference-conditioned proxy and spatially blend its stochastic residual into the edited region, followed by final-step per-frame residual refinement. To maintain coherence over time, we further incorporate regional flow-guided temporal attention across frames. We also introduce a benchmark and evaluation protocol for video facial part transfer. Experiments show that PartAlign achieves a strong balance of reference fidelity, target-motion preservation, locality, and video quality, producing visually coherent facial-part edits across diverse video conditions.</p>
+      </section>
+      <section class="body-section method" aria-labelledby="method-heading">
+        <h2 id="method-heading">Method overview</h2>
+        <figure>
+          <img src="assets/pipeline.png" width="1432" height="691" loading="lazy" alt="PartAlign pipeline showing landmark-based TPS warping, semantic feature injection, proxy construction, DDIM denoising with temporal attention, and final refinement.">
+          <figcaption>Landmark-based TPS warping aligns the reference features and mask with each target frame. PartAlign injects the warped features into the DiffAE semantic encoder and blends a reference-conditioned stochastic code with the target code. Regional flow-guided temporal attention maintains coherence during denoising, and final-step refinement recovers target details.</figcaption>
+        </figure>
+      </section>
+      <section class="body-section supplementary" id="demo-video" aria-labelledby="demo-video-heading">
+        <h2 id="demo-video-heading">Additional video results</h2>
+        <p>Additional examples and comparisons with FacePartSwap, DiffSwap, and HunyuanCustom.</p>
+        <video src="assets/supplementary.mp4" poster="assets/supplementary-poster.jpg" controls playsinline preload="none" aria-label="Additional PartAlign video results">
+          Your browser does not support embedded video.
+        </video>
+      </section>
+      <section class="body-section" aria-labelledby="citation-heading">
+        <h2 id="citation-heading">Citation</h2>
+        <pre><code>@inproceedings{chan2027partalign,
+  title={PartAlign: Motion-Consistent Facial Part Transfer in Videos
+         via Alignment-Aware Diffusion},
+  author={Chan, Weng Ian and Huang, Yuantian and Yang, Xingchao and
+          Okura, Fumio and Taketomi, Takafumi},
+  booktitle={IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year={2027}
+}</code></pre>
+      </section>
+    </div>
+  </main>
+  <footer class="footer"><div class="wrap">PartAlign · WACV 2027</div></footer>
+  <script>
+    const referenceImage = document.querySelector('#reference-image');
+    const comparisonVideo = document.querySelector('#comparison-video');
+    const partButtons = document.querySelectorAll('[data-part]');
+    const assetUrl = (name) => 'assets/' + name;
+
+    for (const button of partButtons) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        const part = button.dataset.part;
+        const label = button.textContent;
+        for (const item of partButtons) {
+          item.setAttribute('aria-pressed', String(item === button));
+        }
+        referenceImage.src = assetUrl(part + '-reference.jpg');
+        referenceImage.alt = 'Reference ' + part;
+        comparisonVideo.poster = assetUrl(part + '-poster.jpg');
+        comparisonVideo.src = assetUrl(part + '.mp4');
+        comparisonVideo.setAttribute('aria-label', label + ' transfer: target and PartAlign result side by side');
+        comparisonVideo.play().catch(() => {});
+      });
+    }
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      comparisonVideo.play().catch(() => {});
+    }
+  </script>
+</body>
+</html>
